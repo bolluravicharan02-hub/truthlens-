@@ -1,1 +1,0 @@
-"""TruthLens backend application."""
