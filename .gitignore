@@ -1,0 +1,17 @@
+node_modules
+dist
+.venv
+.npm
+__pycache__
+*.pyc
+*.pyo
+.env
+backend/.env
+frontend/.env
+backend/truthlens.db
+*.db
+.DS_Store
+.arena
+.cache
+.vite
+uploads

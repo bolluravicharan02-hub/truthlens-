@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: truthlens
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: DATABASE_URL
+        value: sqlite:///./truthlens.db
+      - key: CORS_ORIGINS
+        value: "*"
+      - key: DEMO_MODE
+        value: auto
+      - key: RATE_LIMIT
+        value: 30/minute

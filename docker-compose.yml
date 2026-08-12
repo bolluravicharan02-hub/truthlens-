@@ -1,0 +1,31 @@
+services:
+  web:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
+      DATABASE_URL: ${DATABASE_URL:-sqlite:///./truthlens.db}
+      CORS_ORIGINS: ${CORS_ORIGINS:-*}
+      RATE_LIMIT: ${RATE_LIMIT:-30/minute}
+      DEMO_MODE: ${DEMO_MODE:-auto}
+    volumes:
+      - truthlens_data:/app/backend
+    restart: unless-stopped
+
+  db:
+    image: postgres:16-alpine
+    profiles: ["postgres"]
+    environment:
+      POSTGRES_USER: truthlens
+      POSTGRES_PASSWORD: truthlens
+      POSTGRES_DB: truthlens
+    ports:
+      - "5432:5432"
+    volumes:
+      - truthlens_pg:/var/lib/postgresql/data
+
+volumes:
+  truthlens_data:
+  truthlens_pg:
